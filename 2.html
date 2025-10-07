@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de variáveis</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        button {
+            border-radius: 10px;
+            height: 100px;
+            width: 500px;
+
+        }
+
+        p {
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <button onclick="mostrarTipos()">Mostrar tipos</button>
+
+    <p id="pstring"></p>
+    <p id="pnumber"></p>
+    <p id="pboolean"></p>
+    <p id="pundefined"></p>
+    <p id="pnull"></p>
+    <p id="pobject"></p>
+    <p id="parray"></p>
+
+    <script>
+        function mostrarTipos() {
+            let texto = "Oi gente lindaaa";
+            let numero = 4;
+            let booleano = true;
+            let indefinido;
+            let nulo = null;
+            let objeto = { nome: "Maria" };
+            let array = [1, 2, 3];
+
+            document.getElementById("pstring").textContent = "texto: " + typeof texto;
+            document.getElementById("pnumber").textContent = "numero: " + typeof numero;
+            document.getElementById("pboolean").textContent = "booleano: " + typeof booleano;
+            document.getElementById("pundefined").textContent = "indefinido: " + typeof indefinido;
+            document.getElementById("pnull").textContent = "nulo: " + typeof nulo;
+            document.getElementById("pobject").textContent = "objeto: " + typeof objeto;
+            document.getElementById("parray").textContent = "array: " + typeof array;
+
+            let resultado = "";
+
+            let op1 = texto + numero;
+            console.log("string + number:", op1);
+            resultado += `"Olá" + 10 = "${op1}" → Concatenação: o número é convertido para string.<br>`;
+
+            let op2 = texto + numero;
+            console.log("string + number:", op2);
+            resultado += `"Olá" + 10 = "${op2}" → Concatenação: o número é convertido para string.<br>`;
+
+            let op3 = texto + numero;
+            console.log("string + number:", op3);
+            resultado += `"Olá" + 10 = "${op3}" → Concatenação: o número é convertido para string.<br>`;
+
+            let op4 = texto + numero;
+            console.log("string + number:", op4);
+            resultado += `"Olá" + 10 = "${op4}" → Concatenação: o número é convertido para string.<br>`;
+
+            let op5 = texto + numero;
+            console.log("string + number:", op5);
+            resultado += `"Olá" + 10 = "${op5}" → Concatenação: o número é convertido para string.<br>`;
+
+            let op6 = texto + numero;
+            console.log("string + number:", op6);
+            resultado += `"Olá" + 10 = "${op6}" → Concatenação: o número é convertido para string.<br>`;
+
+        }
+    </script>
+
+</body>
+
+</html>
