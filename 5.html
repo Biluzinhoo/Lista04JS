@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sorteio de Números</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            gap: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Sorteio de Números</h1>
+
+    <label>Mínimo: <input type="number" id="min" placeholder="Informe o número mínimo"></label>
+    <label>Máximo: <input type="number" id="max" placeholder="Informeo número máximo"></label>
+    <button onclick="sortear()">Sortear</button>
+
+    <p id="resultado">Resultado: -</p>
+
+    <ul id="lista"></ul>
+
+    <script>
+        const sorteados = [];
+
+        function sortear() {
+            const min = parseInt(document.getElementById('min').value);
+            const max = parseInt(document.getElementById('max').value);
+            const resultado = document.getElementById('resultado');
+
+            if (isNaN(min) || isNaN(max) || min > max) {
+               alert("O Buteco, melhore pfv?")
+                return;
+            }
+
+            const numero = Math.floor(Math.random() * (max - min + 1)) + min;
+            resultado.textContent = 'Resultado: ' + numero;
+
+
+            let achou = false;
+            for (let item of sorteados) {
+                if (item.numero === numero) {
+                    item.contagem++;
+                    achou = true;
+                    break;
+                }
+            }
+
+            if (!achou) {
+                sorteados.push({ numero: numero, contagem: 1 });
+            }
+
+            mostrarLista();
+        }
+
+        function mostrarLista() {
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+            for (let item of sorteados) {
+                const texto = item.numero + (item.contagem > 1 ? ' (' + item.contagem + 'x)' : '');
+                const li = document.createElement('li');
+                li.textContent = texto;
+                lista.appendChild(li);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
